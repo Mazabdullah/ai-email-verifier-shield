@@ -1,0 +1,199 @@
+/* AI Email Verifier & Phishing Shield - Injected Security Banner Styles */
+
+.ai-shield-banner {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 12px 0 16px 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease;
+  z-index: 100;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Green: Safe */
+.ai-shield-green {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+}
+
+/* Yellow: Suspicious */
+.ai-shield-yellow {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+}
+
+/* Red: Phishing Danger */
+.ai-shield-red {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #7f1d1d;
+  animation: ai-shield-pulse 2s infinite ease-in-out;
+}
+
+@keyframes ai-shield-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.2); }
+  70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.ai-shield-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ai-shield-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ai-shield-icon {
+  font-size: 24px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-shield-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ai-shield-main-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-shield-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.ai-shield-badge-green {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.ai-shield-badge-yellow {
+  background: #f59e0b;
+  color: #ffffff;
+}
+
+.ai-shield-badge-red {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.ai-shield-score {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.ai-shield-sub {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* Action Buttons */
+.ai-shield-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-shield-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: inherit;
+  transition: background 0.15s ease;
+}
+
+.ai-shield-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.ai-shield-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 8px;
+  opacity: 0.6;
+  color: inherit;
+  border-radius: 4px;
+}
+
+.ai-shield-close-btn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Expandable Details Section */
+.ai-shield-details {
+  margin-top: 10px;
+  padding-top: 10px;
+  font-size: 13px;
+}
+
+.ai-shield-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+  margin-bottom: 10px;
+}
+
+.ai-shield-section-title {
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  opacity: 0.85;
+}
+
+.ai-shield-reasons {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px 0;
+}
+
+.ai-shield-reasons li {
+  padding: 3px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.4;
+}
+
+.ai-shield-layer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ai-shield-layer-card {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}

@@ -1,0 +1,59 @@
+{
+  "trusted_brands": {
+    "paypal": ["paypal.com", "paypal-communication.com"],
+    "google": ["google.com", "accounts.google.com", "youtube.com", "gmail.com"],
+    "microsoft": ["microsoft.com", "live.com", "outlook.com", "office.com", "hotmail.com"],
+    "apple": ["apple.com", "icloud.com"],
+    "netflix": ["netflix.com"],
+    "amazon": ["amazon.com", "amazon.co.uk", "amazon.de"],
+    "facebook": ["facebook.com", "meta.com", "facebookmail.com"],
+    "meta": ["meta.com", "facebook.com", "instagram.com"],
+    "instagram": ["instagram.com", "mail.instagram.com"],
+    "twitter": ["twitter.com", "x.com"],
+    "x": ["x.com", "twitter.com"],
+    "linkedin": ["linkedin.com"],
+    "binance": ["binance.com"],
+    "coinbase": ["coinbase.com"],
+    "chase": ["chase.com"],
+    "bank of america": ["bankofamerica.com"],
+    "wells fargo": ["wellsfargo.com"],
+    "dropbox": ["dropbox.com", "dropboxmail.com"],
+    "stripe": ["stripe.com"],
+    "steam": ["steampowered.com", "valvesoftware.com"]
+  },
+  "suspicious_keywords": [
+    "urgent action required",
+    "account suspended",
+    "account will be deleted",
+    "unusual activity detected",
+    "confirm your identity",
+    "update your billing information",
+    "verify your password",
+    "claim your prize",
+    "you have won",
+    "lottery winner",
+    "unauthorized login attempt",
+    "wire transfer",
+    "crypto gift",
+    "immediate action required",
+    "restricted account access",
+    "click here to unlock",
+    "final warning"
+  ],
+  "risky_tlds": [
+    ".top", ".xyz", ".work", ".click", ".link", ".buzz", ".guru", ".casa", ".stream", ".icu", ".cam", ".gq", ".tk", ".ml", ".cf", ".ga"
+  ],
+  "role_prefixes": [
+    "admin", "administrator", "info", "support", "sales", "contact", "billing",
+    "help", "office", "hr", "careers", "jobs", "marketing", "press", "media",
+    "inquiries", "service", "team", "legal", "security", "noreply", "no-reply"
+  ],
+  "disposable_domains": [
+    "mailinator.com", "tempmail.com", "10minutemail.com", "guerrillamail.com",
+    "trashmail.com", "yopmail.com", "getnada.com", "dispostable.com",
+    "fakemailgenerator.com", "throwawaymail.com", "temp-mail.org",
+    "mytemp.email", "mohmal.com", "crazymailing.com", "emailondeck.com",
+    "sharklasers.com", "guerrillamail.info", "grr.la", "guerrillamail.biz",
+    "tempail.com", "tempmailaddress.com", "burnermail.io", "maildrop.cc"
+  ]
+}

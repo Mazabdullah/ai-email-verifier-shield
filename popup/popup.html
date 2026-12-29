@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Email Verifier & Sheet Cleaner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="logo-icon">🛡️</span>
+        <div class="brand-text">
+          <h1>AI Email Shield</h1>
+          <span class="version-tag">v1.3 • Multi-Column & Smart Sort</span>
+        </div>
+      </div>
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span class="status-label">Active</span>
+      </div>
+    </header>
+
+    <!-- Real-time Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="statScanned">0</div>
+        <div class="stat-label">Scanned</div>
+      </div>
+      <div class="stat-card safe-card">
+        <div class="stat-number" id="statSafe">0</div>
+        <div class="stat-label">Verified Safe</div>
+      </div>
+      <div class="stat-card threat-card">
+        <div class="stat-number" id="statThreats">0</div>
+        <div class="stat-label">Threats Blocked</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-sheet">📂 Bulk Sheet</button>
+      <button class="tab-btn" data-tab="tab-tester">⚡ Single Test</button>
+      <button class="tab-btn" data-tab="tab-settings">⚙️ Settings</button>
+    </div>
+
+    <!-- TAB 1: Bulk Sheet & CSV Verifier -->
+    <div class="tab-content active" id="tab-sheet">
+      <!-- Upload Drop Zone -->
+      <div class="drop-zone" id="csvDropZone">
+        <span class="drop-icon">📄</span>
+        <p class="drop-title">Drop your CSV / Excel file here</p>
+        <p class="drop-sub">or click to browse from computer</p>
+        <input type="file" id="csvFileInput" accept=".csv, .txt" style="display: none;">
+      </div>
+
+      <!-- File Loaded Info & Multi-Column Selection -->
+      <div id="fileLoadedArea" class="file-info-box" style="display: none;">
+        <div class="file-summary">
+          <span class="file-name" id="loadedFileName">leads.csv</span>
+          <span class="file-badge" id="loadedRowCount">0 records loaded</span>
+        </div>
+        
+        <div class="form-group" style="margin-top: 4px;">
+          <div class="columns-header-row">
+            <label>Select Email Columns to Verify (Multiple allowed):</label>
+            <button id="btnToggleAllCols" class="text-link-btn" type="button">Select All</button>
+          </div>
+          <!-- Checkbox List of Columns -->
+          <div id="columnsCheckboxList" class="columns-checkbox-container"></div>
+        </div>
+
+        <button id="btnStartBulkVerify" class="primary-btn verify-btn" style="margin-top: 6px;">
+          <span class="btn-text">🚀 Verify All Selected Columns</span>
+        </button>
+      </div>
+
+      <!-- Progress Section -->
+      <div id="bulkProgressSection" class="progress-section" style="display: none;">
+        <div class="progress-labels">
+          <span id="progressStatusText">Verifying emails...</span>
+          <span id="progressCountText">0 / 0</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="bulkProgressBar" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+        
+        <!-- Filterable Mini Stat Pills -->
+        <div class="bulk-mini-stats">
+          <span class="filter-pill pill-all active" data-filter="ALL">All: <b id="bulkCountTotal">0</b></span>
+          <span class="filter-pill pill-green" data-filter="VALID">🟢 Valid: <b id="bulkCountValid">0</b></span>
+          <span class="filter-pill pill-yellow" data-filter="RISKY">🟡 Risky: <b id="bulkCountRisky">0</b></span>
+          <span class="filter-pill pill-red" data-filter="INVALID">🔴 Invalid: <b id="bulkCountInvalid">0</b></span>
+        </div>
+      </div>
+
+      <!-- Results Preview Table & Export -->
+      <div id="bulkResultSection" class="bulk-result-box" style="display: none;">
+        <div class="result-actions-bar">
+          <span class="results-title">✅ Sorted: Valid → Risky → Invalid</span>
+          <button id="btnDownloadCleanCsv" class="download-btn">📥 Download Sorted CSV</button>
+        </div>
+
+        <!-- Color-Coded Table Container -->
+        <div class="table-container">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Primary Email</th>
+                <th>Status</th>
+                <th>Mail Server</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody">
+              <!-- Populated with color-coded rows sorted by status -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Instant Single Tester -->
+    <div class="tab-content" id="tab-tester">
+      <div class="form-group">
+        <label for="testSender">Sender Email / Name:</label>
+        <input type="text" id="testSender" placeholder="e.g. PayPal Support <security@paypal-verify.tk>">
+      </div>
+      <div class="form-group">
+        <label for="testSubject">Subject Line:</label>
+        <input type="text" id="testSubject" placeholder="e.g. Urgent: Account will be suspended in 24 hours">
+      </div>
+      <div class="form-group">
+        <label for="testBody">Email Content / Text:</label>
+        <textarea id="testBody" rows="3" placeholder="Paste email text or message to test with AI model..."></textarea>
+      </div>
+
+      <button id="btnRunTest" class="primary-btn">
+        <span class="btn-text">Verify Email with AI</span>
+      </button>
+
+      <!-- Results Display Box -->
+      <div id="testResultBox" class="result-box" style="display: none;">
+        <div class="result-header">
+          <span id="resultIcon" class="result-icon">🛡️</span>
+          <div class="result-title-group">
+            <h3 id="resultVerdict">VERIFIED SAFE</h3>
+            <span id="resultSafetyScore" class="result-score">Safety: 98%</span>
+          </div>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="resultProgressBar" class="progress-bar-fill"></div>
+        </div>
+        <p id="resultModelSource" class="model-badge">AI Engine</p>
+        <div class="result-reasons-title">Key Findings:</div>
+        <ul id="resultReasonsList" class="reasons-list"></ul>
+      </div>
+    </div>
+
+    <!-- TAB 3: Settings & Hugging Face Config -->
+    <div class="tab-content" id="tab-settings">
+      <div class="form-group">
+        <label for="hfApiKey">Hugging Face User Access Token (Optional):</label>
+        <input type="password" id="hfApiKey" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxxx">
+        <small class="help-text">Free API token from <a href="https://huggingface.co/settings/tokens" target="_blank">huggingface.co/settings/tokens</a>. If blank, built-in Neural Heuristics will be used.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="hfModel">Hugging Face Model:</label>
+        <input type="text" id="hfModel" value="wesleysurber/bert-base-uncased-phishing-email-detection">
+        <small class="help-text">Recommended: <code>wesleysurber/bert-base-uncased-phishing-email-detection</code></small>
+      </div>
+
+      <div class="form-group toggle-group">
+        <label for="autoScanToggle">Auto-Scan Gmail & Outlook:</label>
+        <input type="checkbox" id="autoScanToggle" checked>
+      </div>
+
+      <button id="btnSaveSettings" class="primary-btn save-btn">Save Settings</button>
+      <div id="saveNotification" class="save-toast" style="display: none;">Settings Saved Successfully!</div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Protects against Phishing, Fake Inboxes & Malicious Links</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
